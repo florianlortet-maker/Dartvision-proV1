@@ -66,4 +66,4 @@ $('startscore').onchange=$('players').onchange=()=>{$('reset').click()};
 $('startcam').onclick=async()=>{try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment',width:{ideal:1920},height:{ideal:1080}},audio:false});let v=document.createElement('video');v.autoplay=true;v.playsInline=true;v.srcObject=stream;$('camera').innerHTML='';$('camera').append(v);let o=document.createElement('div');o.className='overlay';o.textContent='Flux vidéo actif · détection automatique non activée';$('camera').append(o)}catch(e){$('message').textContent='Caméra inaccessible : autorise l’accès dans le navigateur et utilise HTTPS.'}};
 $('stopcam').onclick=()=>{if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;$('camera').innerHTML='<div style="text-align:center"><div style="font-size:34px">◎</div><b>Caméra arrêtée</b></div>'};
 render();
-</script></body></html>
+</script></body></html> 
